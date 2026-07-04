@@ -1,0 +1,40 @@
+export const DEFAULT_SENDER_AVATARS = ['/image 413.svg', '/image 414.svg'];
+
+export const DEFAULT_CAMPAIGNS = [
+  {
+    id: '1',
+    name: 'Tech Founder',
+    createdOn: '21 Jan, 2026',
+    crm: { synced: true, time: '2h ago' },
+    invites: { count: 265, percent: '15% Accepted' },
+    reply: { count: 125, percent: '10% Received' },
+    email: { count: 400, percent: '10% Mail Opened' },
+    senders: DEFAULT_SENDER_AVATARS,
+    status: 'Running',
+    dailyLimit: '40 invites/day',
+  },
+  {
+    id: '2',
+    name: 'Growth Campaign',
+    createdOn: '18 Jan, 2026',
+    crm: { synced: false },
+    invites: { count: 180, percent: '12% Accepted' },
+    reply: { count: 90, percent: '8% Received' },
+    email: { count: 320, percent: '9% Mail Opened' },
+    senders: DEFAULT_SENDER_AVATARS,
+    status: 'Running',
+    dailyLimit: '40 invites/day',
+  },
+  {
+    id: '3',
+    name: 'Enterprise Leads',
+    createdOn: '15 Jan, 2026',
+    crm: { synced: true, time: '1d ago' },
+    invites: { count: 420, percent: '18% Accepted' },
+    reply: { count: 210, percent: '14% Received' },
+    email: { count: 510, percent: '12% Mail Opened' },
+    senders: DEFAULT_SENDER_AVATARS,
+    status: 'Running',
+    dailyLimit: '40 invites/day',
+  },
+];
