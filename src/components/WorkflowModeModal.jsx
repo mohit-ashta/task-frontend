@@ -47,8 +47,9 @@ export default function WorkflowModeModal({ isOpen, selected, onSelect, onClose,
         </button>
        </div>
 
-        <div className="workflow-modal__options">
-          {WORKFLOW_OPTIONS.map((option) => {
+        <div className="workflow-modal__body">
+          <div className="workflow-modal__options">
+            {WORKFLOW_OPTIONS.map((option) => {
             const isSelected = selected === option.id;
             const { Illustration } = option;
 
@@ -88,6 +89,7 @@ export default function WorkflowModeModal({ isOpen, selected, onSelect, onClose,
               </button>
             );
           })}
+          </div>
         </div>
 
         <div className="workflow-modal__footer">

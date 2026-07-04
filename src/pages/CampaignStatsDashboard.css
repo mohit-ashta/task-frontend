@@ -936,34 +936,6 @@
   }
 }
 
-@media (max-width: 900px) {
-  html,
-  body,
-  #root {
-    height: auto;
-    overflow: auto;
-  }
-
-  .stats-dashboard:not(.stats-dashboard--embedded) {
-    height: auto;
-    max-height: none;
-    overflow: visible;
-  }
-
-  .stats-dashboard--embedded {
-    max-height: none;
-    overflow: visible;
-  }
-
-  .stats-dashboard__scroll {
-    overflow: visible;
-  }
-
-  .stats-step {
-    overflow: visible;
-  }
-}
-
 @media (max-width: 768px) {
   .stats-dashboard__toolbar {
     flex-direction: column;

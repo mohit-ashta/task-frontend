@@ -41,19 +41,31 @@
 @media (max-width: 900px) {
   .app-layout {
     flex-direction: column;
-    height: auto;
-    min-height: 100vh;
-    overflow: auto;
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
   }
 
   .app-layout__main {
+    flex: 1;
+    min-height: 0;
     height: auto;
-    min-height: calc(100vh - 200px);
     margin-left: 0;
-    overflow: visible;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
   }
 
   .app-layout__content {
-    overflow: visible;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app-layout__content--flush {
+    overflow: hidden;
   }
 }

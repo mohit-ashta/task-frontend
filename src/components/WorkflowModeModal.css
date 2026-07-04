@@ -18,9 +18,13 @@
 
 .workflow-modal__dialog {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 640px;
+  max-height: calc(100dvh - 48px);
   padding: 28px 32px 24px;
+  overflow: hidden;
 
   /* Glass card */
   background: var(--color-bg-white);
@@ -75,6 +79,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-shrink: 0;
 }
 
 /* .workflow-modal__close:hover {
@@ -101,6 +106,17 @@
   font-weight: 400;
   line-height: 1.5;
   color: var(--color-text-body);
+}
+
+.workflow-modal__body {
+  flex: 1;
+  min-height: 0;
+  margin-right: -8px;
+  padding-right: 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .workflow-modal__options {
@@ -232,6 +248,7 @@
   display: flex;
   justify-content: flex-end;
   gap: 12px;
+  flex-shrink: 0;
   margin-top: 28px;
 }
 
@@ -266,12 +283,54 @@
 }
 
 @media (max-width: 640px) {
+  .workflow-modal {
+    align-items: flex-end;
+    padding: 0;
+    overflow-y: auto;
+  }
+
+  .workflow-modal__dialog {
+    max-height: min(92dvh, calc(100dvh - env(safe-area-inset-bottom, 0px)));
+    margin-top: auto;
+    padding: 20px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    border-radius: 16px 16px 0 0;
+  }
+
+  .workflow-modal__header {
+    padding-right: 8px;
+  }
+
+  .workflow-modal__title {
+    font-size: 16px;
+  }
+
+  .workflow-modal__subtitle {
+    font-size: 12px;
+  }
+
+  .workflow-modal__options {
+    margin-top: 16px;
+    gap: 12px;
+  }
+
   .workflow-modal__option {
     flex-wrap: wrap;
+    padding: 14px 16px;
   }
 
   .workflow-modal__illustration {
     width: 100%;
     justify-content: flex-end;
+  }
+
+  .workflow-modal__footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .workflow-modal__btn {
+    flex: 1;
+    min-width: 0;
   }
 }

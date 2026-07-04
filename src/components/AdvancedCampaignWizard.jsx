@@ -12,8 +12,106 @@ import SettingsStep from './wizard/SettingsStep';
 import StatsStep from './wizard/StatsStep';
 import WebhookSection from './wizard/WebhookSection';
 import { WIZARD_STEPS, WIZARD_STEP_ORDER } from '../constants/wizard';
-import { ChevronRightIcon } from '../icons';
+import { ChevronDownIcon, ChevronRightIcon } from '../icons';
 import './AdvancedCampaignWizard.css';
+
+function WizardStepper({ activeStepIndex, onStepSelect }) {
+  const [expanded, setExpanded] = useState(false);
+  const activeStep = WIZARD_STEPS[activeStepIndex];
+  const ActiveIcon = activeStep.Icon;
+
+  useEffect(() => {
+    setExpanded(false);
+  }, [activeStepIndex]);
+
+  const renderStep = (step, index, variant) => {
+    const isActive = index === activeStepIndex;
+    const isCompleted = index < activeStepIndex;
+    const isClickable = isCompleted;
+    const { Icon } = step;
+
+    const stepContent = (
+      <>
+        <div
+          className={`campaign-wizard__step-icon${isActive ? ' campaign-wizard__step-icon--active' : ''}${isCompleted ? ' campaign-wizard__step-icon--completed' : ''}`}
+        >
+          <Icon active={isActive} completed={isCompleted} />
+        </div>
+        <span>{step.label}</span>
+      </>
+    );
+
+    if (variant === 'accordion') {
+      return (
+        <button
+          key={step.id}
+          type="button"
+          className={`campaign-wizard__step campaign-wizard__step--accordion${isActive ? ' campaign-wizard__step--active' : ''}${isCompleted ? ' campaign-wizard__step--completed' : ''}${!isClickable ? ' campaign-wizard__step--disabled' : ''}`}
+          onClick={() => isClickable && onStepSelect(step.id)}
+          disabled={!isClickable}
+          aria-current={isActive ? 'step' : undefined}
+        >
+          {stepContent}
+        </button>
+      );
+    }
+
+    return (
+      <div
+        key={step.id}
+        className={`campaign-wizard__step${isActive ? ' campaign-wizard__step--active' : ''}${isCompleted ? ' campaign-wizard__step--completed' : ''}`}
+      >
+        {stepContent}
+      </div>
+    );
+  };
+
+  return (
+    <>
+      <div className="campaign-wizard__stepper campaign-wizard__stepper--desktop">
+        {WIZARD_STEPS.map((step, index) => (
+          <div key={step.id} className="campaign-wizard__step-group">
+            {index > 0 && <ChevronRightIcon />}
+            {renderStep(step, index, 'desktop')}
+          </div>
+        ))}
+      </div>
+
+      <div className="campaign-wizard__stepper-acc">
+        <button
+          type="button"
+          className={`campaign-wizard__stepper-acc-toggle${expanded ? ' campaign-wizard__stepper-acc-toggle--open' : ''}`}
+          onClick={() => setExpanded((open) => !open)}
+          aria-expanded={expanded}
+          aria-controls="wizard-stepper-panel"
+        >
+          <div className="campaign-wizard__stepper-acc-summary">
+            <div className="campaign-wizard__step-icon campaign-wizard__step-icon--active">
+              <ActiveIcon active />
+            </div>
+            <div className="campaign-wizard__stepper-acc-copy">
+              <span className="campaign-wizard__stepper-acc-label">{activeStep.label}</span>
+              <span className="campaign-wizard__stepper-acc-meta">
+                Step {activeStepIndex + 1} of {WIZARD_STEPS.length}
+              </span>
+            </div>
+          </div>
+          <ChevronDownIcon />
+        </button>
+
+        {expanded && (
+          <div id="wizard-stepper-panel" className="campaign-wizard__stepper-acc-panel" role="list">
+            {WIZARD_STEPS.map((step, index) => (
+              <div key={step.id} className="campaign-wizard__stepper-acc-item" role="listitem">
+                {renderStep(step, index, 'accordion')}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
 
 export default function AdvancedCampaignWizard({ onLaunch, onStepChange }) {
   const [csvError, setCsvError] = useState('');
@@ -125,27 +223,7 @@ export default function AdvancedCampaignWizard({ onLaunch, onStepChange }) {
 
   return (
     <div className="campaign-wizard">
-      <div className="campaign-wizard__stepper">
-        {WIZARD_STEPS.map((step, index) => {
-          const isActive = index === activeStepIndex;
-          const isCompleted = index < activeStepIndex;
-          const { Icon } = step;
-
-          return (
-            <div key={step.id} className="campaign-wizard__step-group">
-              {index > 0 && <ChevronRightIcon />}
-              <div
-                className={`campaign-wizard__step${isActive ? ' campaign-wizard__step--active' : ''}${isCompleted ? ' campaign-wizard__step--completed' : ''}`}
-              >
-                <div className={`campaign-wizard__step-icon${isActive ? ' campaign-wizard__step-icon--active' : ''}${isCompleted ? ' campaign-wizard__step-icon--completed' : ''}`}>
-                  <Icon active={isActive}/>
-                </div>
-                <span>{step.label}</span>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+      <WizardStepper activeStepIndex={activeStepIndex} onStepSelect={goToStep} />
 
       {renderStepContent()}
       <LookalikesModal />

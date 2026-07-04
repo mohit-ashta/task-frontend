@@ -1,5 +1,76 @@
 /* Tablet and below — desktop base styles are unchanged above these breakpoints */
 
+@media (max-width: 900px) {
+  .app-layout {
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+
+  .app-layout__main {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app-layout__content,
+  .app-layout__content--flush {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .campaign-wizard {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    height: auto;
+    overflow: hidden;
+  }
+
+  .stats-step {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stats-dashboard,
+  .stats-dashboard:not(.stats-dashboard--embedded),
+  .stats-dashboard--embedded {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stats-dashboard__scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .stats-step__footer,
+  .stats-dashboard__back {
+    flex-shrink: 0;
+  }
+}
+
 @media (max-width: 1024px) {
   .app-layout__main {
     padding: 12px 18px;
@@ -14,6 +85,20 @@
     margin-right: -18px;
     padding-left: 18px;
     padding-right: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .stats-step {
+    margin-top: 12px;
+    margin-left: -16px;
+    margin-right: -16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .stats-step__footer {
+    padding-bottom: 16px;
   }
 }
 

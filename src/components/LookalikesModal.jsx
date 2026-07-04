@@ -55,6 +55,7 @@ export default function LookalikesModal() {
           </button>
         </div>
 
+        <div className="lookalikes-modal__body">
         {!hasLists ? (
           <div className="lookalikes-modal__empty">
             <h3 className="lookalikes-modal__empty-title">You don&apos;t have any leads</h3>
@@ -94,7 +95,11 @@ export default function LookalikesModal() {
             <button type="button" className="lookalikes-modal__add-new" onClick={createLookalikeLists}>
               Add New
             </button>
+          </>
+        )}
+        </div>
 
+        {hasLists && (
             <div className="lookalikes-modal__footer">
               <button type="button" className="lookalikes-modal__btn lookalikes-modal__btn--secondary" onClick={closeLookalikeModal}>
                 Cancel
@@ -108,7 +113,6 @@ export default function LookalikesModal() {
                 Select List
               </button>
             </div>
-          </>
         )}
       </div>
     </div>
